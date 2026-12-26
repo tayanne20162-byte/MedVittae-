@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedVittae | Materiais Médicos, Hospitalares e Odontológicos</title>
+  <meta name="description" content="MedVittae: distribuição de materiais médicos, hospitalares e odontológicos com atendimento rápido via WhatsApp (85) 99908-4593 em Fortaleza e região." />
+  <meta property="og:title" content="MedVittae — Materiais Médicos e Odontológicos" />
+  <meta property="og:description" content="Catálogo completo com atendimento direto no WhatsApp (85) 99908-4593." />
+  <meta property="og:type" content="website" />
+  <style>
+    :root {
+      --verde: #1F7A54;
+      --verde-escuro: #145439;
+      --dourado: #C8A96A;
+      --fundo: #FAF9F6;
+      --branco: #FFFFFF;
+      --texto: #1E2421;
+      --cinza: #5A635E;
+      --borda: #E6E2D8;
+      --whatsapp: #25D366;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--fundo);
+      color: var(--texto);
+      line-height: 1.5;
+    }
+    header {
+      background: var(--branco);
+      border-bottom: 2px solid var(--dourado);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 18px; }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+      gap: 12px;
+    }
+    .brand { display: flex; flex-direction: column; }
+    .brand strong { font-size: 1.35rem; color: var(--verde); letter-spacing: 0.5px; }
+    .brand span { font-size: 0.78rem; color: var(--cinza); }
+    .btn-wa {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--whatsapp);
+      color: #0B2E1A;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      border: none;
+      cursor: pointer;
+    }
+    .hero {
+      padding: 40px 0 28px;
+      text-align: center;
+    }
+    .hero h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); color: var(--verde-escuro); margin-bottom: 10px; }
+    .hero p { color: var(--cinza); max-width: 660px; margin: 0 auto 20px; }
+    .filtros {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .filtro-btn {
+      background: var(--branco);
+      border: 1px solid var(--borda);
+      color: var(--texto);
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .filtro-btn.ativo {
+      background: var(--verde);
+      color: var(--branco);
+      border-color: var(--verde);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 18px;
+      padding-bottom: 56px;
+    }
+    .card {
+      background: var(--branco);
+      border: 1px solid var(--borda);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      background: #EFECE4;
+    }
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .tag {
+      font-size: 0.75rem;
+      color: var(--verde);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .card h2 { font-size: 1rem; color: var(--texto); }
+    .card .btn-wa { justify-content: center; margin-top: auto; width: 100%; }
+    footer {
+      background: var(--verde-escuro);
+      color: var(--branco);
+      padding: 28px 18px;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+    .wa-float {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 50;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+    }
+  </style>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "MedVittae",
+      "telephone": "+55-85-99908-4593",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Fortaleza",
+        "addressRegion": "CE",
+        "addressCountry": "BR"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <strong>MedVittae</strong>
+        <span>Materiais Médicos, Hospitalares e Odontológicos</span>
+      </div>
+      <a class="btn-wa" data-wa-msg="Olá! Vim pelo site da MedVittae e gostaria de um orçamento.">WhatsApp</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Catálogo MedVittae</h1>
+      <p>Qualidade e confiança para clínicas, consultórios e atendimento domiciliar. Solicite cotação direta no WhatsApp (85) 99908-4593.</p>
+      <div class="filtros" id="filtros">
+        <button class="filtro-btn ativo" data-cat="todos">Todos</button>
+        <button class="filtro-btn" data-cat="hospitalar">Hospitalar</button>
+        <button class="filtro-btn" data-cat="odontologico">Odontológico</button>
+      </div>
+    </section>
+
+    <section class="grid" id="catalogo"></section>
+  </main>
+
+  <footer>
+    <p><strong>MedVittae</strong> — Fortaleza e região • WhatsApp: (85) 99908-4593</p>
+  </footer>
+
+  <a class="btn-wa wa-float" data-wa-msg="Olá! Quero falar com a MedVittae sobre o catálogo.">WhatsApp</a>
+
+  <script>
+    const ddi = "55";
+    const ddd = "85";
+    const num = "999084593";
+
+    function montarLinkWhatsApp(mensagem) {
+      const telefone = ddi + ddd + num;
+      return "https://wa.me/" + telefone + "?text=" + encodeURIComponent(mensagem);
+    }
+
+    const produtos = [
+      { nome: "Seringa Descartável 3ml Slep Descarpack", img: "16010.jpg", cat: "hospitalar" },
+      { nome: "Pinça Descartável Não Estéril Vagispec", img: "16009.jpg", cat: "hospitalar" },
+      { nome: "Sonda Uretral Embramed", img: "16008.jpg", cat: "hospitalar" },
+      { nome: "Babador Odontológico MaxClean", img: "15943.jpg", cat: "odontologico" },
+      { nome: "Discos Praxis TDV", img: "15939.jpg", cat: "odontologico" },
+      { nome: "Zymedet Gold 5 Enzimas", img: "15920.jpg", cat: "hospitalar" },
+      { nome: "Riohex 0,2% Solução Antisséptica", img: "15914.jpg", cat: "hospitalar" },
+      { nome: "Cadeira de Banho Dellamed", img: "15887.jpg", cat: "hospitalar" },
+      { nome: "Garrote Azul com Trava", img: "15788.jpg", cat: "hospitalar" },
+      { nome: "Torneira de 3 Vias", img: "15785.png", cat: "hospitalar" }
+    ];
+
+    const catalogo = document.getElementById("catalogo");
+
+    function renderizar(categoria) {
+      catalogo.innerHTML = "";
+      produtos
+        .filter(p => categoria === "todos" || p.cat === categoria)
+        .forEach(p => {
+          const card = document.createElement("article");
+          card.className = "card";
+          const msg = `Olá! Gostaria de cotar: ${p.nome}`;
+          card.innerHTML = `
+            <img src="${p.img}" alt="${p.nome}" loading="lazy" />
+            <div class="card-body">
+              <span class="tag">${p.cat === "odontologico" ? "Odontológico" : "Hospitalar"}</span>
+              <h2>${p.nome}</h2>
+              <a class="btn-wa" href="${montarLinkWhatsApp(msg)}" target="_blank" rel="noopener">Pedir orçamento</a>
+            </div>
+          `;
+          catalogo.appendChild(card);
+        });
+    }
+
+    document.querySelectorAll("[data-wa-msg]").forEach(el => {
+      el.href = montarLinkWhatsApp(el.getAttribute("data-wa-msg"));
+      el.target = "_blank";
+      el.rel = "noopener";
+    });
+
+    document.querySelectorAll(".filtro-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filtro-btn").forEach(b => b.classList.remove("ativo"));
+        btn.classList.add("ativo");
+        renderizar(btn.getAttribute("data-cat"));
+      });
+    });
+
+    renderizar("todos");
+  </script>
+</body>
+</html>
